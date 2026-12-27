@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#12212b"><title>Java Trail — Learn by doing</title>
+<link rel="stylesheet" href="style.css"><script defer src="curriculum.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<header class="top"><a class="brand" href="#home"><span class="logo">J<span>›</span></span><span>java<span class="brand-accent">trail</span><small>LEARN BY DOING</small></span></a>
+<nav aria-label="Main navigation"><a href="#home" data-nav="home">Overview</a><a href="#learn" data-nav="learn">Learn</a><a href="#practice" data-nav="practice">Practice</a><a href="#playground" data-nav="playground">Playground</a></nav><div class="top-right"><span id="xp" class="xp">✦ 0 XP</span><button class="icon-button" id="theme" title="Toggle light/dark mode" aria-label="Toggle theme">☾</button><button id="runnerStatus" class="runner-status"><i></i><span>Connect runner</span></button></div></header>
+<div id="app"></div>
+<dialog id="settings"><form method="dialog" class="dialog-head"><h2>Java runner</h2><button aria-label="Close" class="icon-button">×</button></form><p>GitHub Pages serves this website, but cannot compile Java itself. Connect the included local runner to execute real Java 17+ code.</p><ol><li>Install JDK 17+ and Python 3.</li><li>Extract the website files and open Terminal in the folder.</li><li>Run <code>python3 runner/server.py</code>.</li><li>Open the local address printed in Terminal, or use your GitHub Pages website after starting the runner with its exact origin.</li></ol><label>Runner URL<input id="runnerUrl" value="http://127.0.0.1:8765" type="url"></label><label>Session token (printed in Terminal)<input id="runnerToken" type="password" autocomplete="off" placeholder="Paste token here"></label><p class="muted">Only connect to your own runner. It executes code under your OS account; run only code you trust. Local browser network permissions may be required for a hosted page.</p><div class="actions"><button class="primary" id="connect">Connect &amp; test</button><button id="disconnect" class="secondary">Disconnect</button></div><p id="connectMessage" role="status"></p></dialog>
+<dialog id="confirmDialog"><h2>Reset learning progress?</h2><p>This clears completed lessons, XP, and saved code on this browser.</p><form method="dialog" class="actions"><button class="secondary" value="cancel">Cancel</button><button class="danger" value="reset">Reset progress</button></form></dialog>
+<footer>Java Trail <span>•</span> Built for hands-on learning · Java 17+</footer>
+</body></html>
