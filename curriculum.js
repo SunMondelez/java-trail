@@ -69,3 +69,72 @@ const lessons = modules.flatMap((m,mi)=>m.lessons.map((x,li)=>{
   const full=s=>s.startsWith('@')?s.slice(1):wrap(s);
   return {id:mi+'-'+li,module:mi,index:li,title:x[0],theory:x[1],example:x[2],challenge:x[3],starter:full(x[4]),solution:full(x[5]),tests:typeof x[6]==='string'?[['',x[6]]]:x[6],hint:x[7],level:m.level,points:mi<3?10:mi<6?20:30};
 }));
+
+// One original knowledge-check question for each lesson in a module.
+// [question, choices, correct choice index, explanation, optional Java snippet]
+const quizBank = [
+[
+["Which method is the usual entry point of a Java console application?",["start()","public static void main(String[] args)","System.out.println()","run(String[] args)"],1,"The JVM calls the static main method with the String array of command-line arguments."],
+["Which declaration correctly stores a decimal number?",["int price = 3.5;","boolean price = 3.5;","double price = 3.5;","String price = 3.5;"],2,"double stores floating-point numbers. int stores whole numbers and boolean stores true or false."],
+["What is printed?",["2","2.5","3","0"],0,"Both operands are integers, so Java performs integer division and truncates the result toward zero.","System.out.println(5 / 2);"],
+["How can you obtain 2.5 from dividing int a = 5 by int b = 2?",["(double)(a / b)","a % b","a / b * 1.0","(double) a / b"],3,"Casting before division promotes an operand to double. Casting after integer division cannot recover the lost fraction."],
+["Which Scanner method reads the next whole-number token?",["nextLine()","nextInt()","nextBoolean()","nextDouble() only"],1,"nextInt reads and parses the next token as an int."],
+["What is printed?",["Java","JAVA","java","It throws an exception"],0,"Strings are immutable. toUpperCase returns a new string; the original variable was not reassigned.","String s = \"Java\";\ns.toUpperCase();\nSystem.out.println(s);"]
+],
+[
+["What is printed?",["Positive","Negative","Zero","Nothing"],2,"Both comparisons are false for zero, so the final else executes.","int n = 0;\nif (n > 0) System.out.println(\"Positive\");\nelse if (n < 0) System.out.println(\"Negative\");\nelse System.out.println(\"Zero\");"],
+["Which condition accepts values from 10 through 20 inclusive?",["n >= 10 || n <= 20","n > 10 && n < 20","n == 10 && n == 20","n >= 10 && n <= 20"],3,"Both inclusive comparisons must be true; && requires both conditions."],
+["What value is assigned to size?",["Small","Medium","Unknown","Compiler error"],1,"With arrow labels, the matching case produces its value and does not fall through.","int n = 2;\nString size = switch (n) {\n    case 1 -> \"Small\";\n    case 2 -> \"Medium\";\n    default -> \"Unknown\";\n};"],
+["What is the final value of sum?",["6","10","15","5"],1,"The loop adds 1, 2, 3 and 4, for a total of 10.","int sum = 0;\nfor (int i = 1; i <= 4; i++) sum += i;"],
+["How many times does this while loop execute?",["0","1","3","4"],2,"The body runs for n = 3, 2, 1. When n reaches zero the condition becomes false.","int n = 3;\nwhile (n > 0) { n--; }"],
+["How many stars are printed?",["6","5","3","2"],0,"There are two outer iterations, each with three inner iterations.","for (int r = 0; r < 2; r++)\n    for (int c = 0; c < 3; c++)\n        System.out.print(\"*\");"]
+],
+[
+["Which expression accesses the final element of a nonempty array a?",["a[a.length]","a[a.length - 1]","a[-1]","a.last()"],1,"Array indices start at zero, so the last valid index is length minus one."],
+["What is printed?",["0","3","6","12"],3,"The enhanced for loop visits each value, adding 2 + 4 + 6.","int total = 0;\nfor (int x : new int[]{2, 4, 6}) total += x;\nSystem.out.println(total);"],
+["What does the return type int mean in static int square(int n)?",["The method returns an integer.","The method takes no arguments.","The method can only be called once.","The method always returns zero."],0,"The return type declares the type of value returned to the caller."],
+["Which pair of methods can be overloaded in the same class?",["int f(int x) and double f(int x)","int f(int x) and int f(int y)","int f(int x) and int f(int x, int y)","int f(int x) and int f(int x)"],2,"Overloads must differ in parameter types or count. Parameter names and return types alone do not distinguish them."],
+["Why does a recursive factorial method need a base case?",["To make all calls parallel","To prevent the method from returning an int","To allocate an array","To stop recursive calls when a simple case is reached"],3,"A base case ends the chain of recursive calls. Without one, recursion may overflow the stack."],
+["What is grid[1][0]?",["1","3","4","2"],1,"The first index selects the second row and the second index selects its first element.","int[][] grid = {{1, 2}, {3, 4}};"]
+],
+[
+["Which expression creates an object of class Book?",["Book()","class Book","new Book()","Book.class"],2,"new invokes a constructor and creates an instance of the class."],
+["What is printed?",["25","0","null","Compiler error"],0,"this.price refers to the instance field, while price refers to the constructor parameter.","class Product {\n    int price;\n    Product(int price) { this.price = price; }\n}\nSystem.out.println(new Product(25).price);"],
+["Why make an account balance field private?",["To prevent all methods from reading it","To make it static","To automatically serialize it","To control access and protect invariants through methods"],3,"Encapsulation lets the class validate changes rather than allowing callers to assign arbitrary values."],
+["If Dog overrides Animal.speak(), which implementation runs for Animal a = new Dog(); a.speak();?",["Animal.speak() always","Dog.speak()","Neither, because the reference is Animal","Both"],1,"Overridden instance methods use dynamic dispatch based on the actual object's class."],
+["A class implementing an interface's public abstract method must declare the implementation as…",["private","protected","public","static only"],2,"An implementation cannot reduce the visibility of a public interface method."],
+["Given record Point(int x, int y) {}, how do you read x from Point p?",["p.x()","p.getX() automatically","p[x]","Point.x()"],0,"Records generate public component accessors named exactly after each component."]
+],
+[
+["Which collection is an ordered, resizable list?",["HashSet","HashMap","int[]","ArrayList"],3,"ArrayList preserves element order and can grow or shrink."],
+["What is printed?",["2","1","0","An exception"],1,"A Set stores unique values. Adding 7 twice leaves one distinct element.","var s = new java.util.HashSet<Integer>();\ns.add(7); s.add(7);\nSystem.out.println(s.size());"],
+["Which Map method retrieves a value or a fallback when the key has no mapping?",["getOrDefault(key, fallback)","put(key, fallback)","remove(key)","containsValue(fallback)"],0,"getOrDefault returns the associated value or the specified fallback without inserting it."],
+["What ordering does Comparator.reverseOrder() produce for integers?",["Insertion order","Random order","Descending natural order","Ascending natural order"],2,"Reverse natural order for integers places larger values first."],
+["Why is List<int> invalid in Java?",["Lists cannot contain numbers.","List only accepts String.","List is not generic.","Generic type arguments must be reference types; use Integer."],3,"Java generics use reference types. Autoboxing converts an int to Integer as needed."],
+["Which exception is thrown by Integer.parseInt(\"hello\")?",["IOException","NumberFormatException","NullPointerException","ArithmeticException"],1,"The input cannot be parsed as an integer, so parseInt throws NumberFormatException."]
+],
+[
+["What is f.apply(4)?",["4","6","8","16"],2,"The lambda implements Function.apply and returns 4 multiplied by 2.","java.util.function.Function<Integer,Integer> f = x -> x * 2;"],
+["What is result?",["[4, 8]","[2, 4]","[2, 4, 6, 8]","[1, 3]"],0,"filter keeps the even elements 2 and 4; map multiplies them by 2.","var result = java.util.List.of(1,2,3,4).stream()\n    .filter(x -> x % 2 == 0)\n    .map(x -> x * 2).toList();"],
+["What is the identity for multiplying values using reduce?",["0","-1","10","1"],3,"Multiplying by 1 leaves the value unchanged, so 1 is the identity. The empty product is also 1."],
+["Which collector groups elements by a classification function?",["Collectors.joining()","Collectors.groupingBy(...)","Collectors.toList()","Collectors.counting()"],1,"groupingBy builds a map from classification keys to groups or downstream aggregated values."],
+["Which operation flattens a stream of lists into a stream of their individual items?",["flatMap(Collection::stream)","filter(Collection::isEmpty)","map(Collection::size)","count()"],0,"flatMap maps each input list to a stream and concatenates the resulting streams."],
+["What is printed?",["null","Optional.empty","Guest","An exception"],2,"orElse returns the fallback when the Optional is empty.","System.out.println(java.util.Optional.<String>empty().orElse(\"Guest\"));"]
+],
+[
+["Which call schedules a Thread to execute independently?",["run()","join()","sleep()","start()"],3,"start schedules the thread; calling run directly executes it on the current thread."],
+["Which method retrieves the result of a submitted Callable from its Future?",["start()","get()","shutdown()","submit()"],1,"Future.get waits for completion when needed and returns the computation's result."],
+["What is printed?",["15","10","5","It never completes"],0,"thenApply transforms the completed value from 10 to 15; join retrieves the resulting value.","var f = java.util.concurrent.CompletableFuture\n    .supplyAsync(() -> 10).thenApply(x -> x + 5);\nSystem.out.println(f.join());"],
+["Why can count++ lose updates when several threads share count?",["int is always immutable","Threads cannot read variables","It is a read-modify-write operation, not an atomic increment.","Java never supports multithreading"],2,"Threads may read the same old value before either writes its increment. AtomicInteger provides atomic operations."],
+["Which API conveniently reads a small text file as a String?",["Path.read()","Scanner.openFile()","Files.writeString()","Files.readString(path)"],3,"Files.readString reads file content into a String, and may throw IOException."],
+["What does a sealed interface restrict?",["The classes or interfaces that may directly implement or extend it","All public method calls","The number of objects created","The length of String values"],0,"A sealed type limits its permitted direct subtypes, helping model a controlled set of alternatives."]
+],
+[
+["What is the time complexity of binary search on a sorted array?",["O(n)","O(log n)","O(n²)","O(1) for every input"],1,"Each comparison halves the remaining search interval, giving logarithmic time."],
+["When solving two sum using a map, which value do you look up for a current value x?",["target + x","x * target","x - 1","target - x"],3,"The complement must add to x to equal target. Look it up before inserting x."],
+["Which parentheses string is balanced?",["(()","())(","(())()","(()))"],2,"Each opening parenthesis in (())() has a corresponding closing parenthesis in the proper order."],
+["A grade is A for average >= 90 and B for >= 80. What should be checked first?",["average >= 90","average >= 80","average <= 100 and immediately return B","Neither threshold"],0,"Test the highest applicable threshold first so A-grade scores are not caught by the B condition."],
+["Why store a shopping item's price as integer cents?",["It makes items free.","It avoids needing quantities.","It automatically applies discounts.","It avoids binary floating-point rounding errors for cent-based arithmetic."],3,"Integer cents provide exact whole-cent arithmetic within the integer type's range."],
+["For word frequencies, which structure naturally iterates String keys in alphabetical order?",["HashSet","TreeMap<String,Integer>","ArrayList<Integer>","HashMap, always"],1,"TreeMap iterates keys in their sorted natural order (or the comparator supplied)."]
+]
+].map(group=>group.map(([question,options,answer,explanation,code])=>({question,options,answer,explanation,code})));
