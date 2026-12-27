@@ -70,7 +70,7 @@ const lessons = modules.flatMap((m,mi)=>m.lessons.map((x,li)=>{
   return {id:mi+'-'+li,module:mi,index:li,title:x[0],theory:x[1],example:x[2],challenge:x[3],starter:full(x[4]),solution:full(x[5]),tests:typeof x[6]==='string'?[['',x[6]]]:x[6],hint:x[7],level:m.level,points:mi<3?10:mi<6?20:30};
 }));
 
-// One original knowledge-check question for each lesson in a module.
+// One inline knowledge-check question per lesson, aligned by module and topic index.
 // [question, choices, correct choice index, explanation, optional Java snippet]
 const quizBank = [
 [
